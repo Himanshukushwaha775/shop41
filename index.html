@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>DevCreates | Royal Clothier Noida</title>
+    
+    <!-- Fonts: 'Playfair Display' (Royal) & 'Montserrat' (Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Lenis (Smooth Scroll) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-green': '#0f392b', // Deep Emerald
+                        'royal-gold': '#c5a059',  // Champagne Gold
+                        'royal-cream': '#f9f8f4', // Off-white background
+                        'royal-dark': '#051812'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #f9f8f4; 
+            color: #0f392b; 
+            overflow-x: hidden; 
+            width: 100%;
+        }
+
+        /* Smooth Scroll Setup */
+        html.lenis { width: auto; overflow: hidden; height: auto; } 
+        html.lenis body { height: auto; overflow: visible; width: 100%; }
+
+        /* Custom Selection Color */
+        ::selection { background: #c5a059; color: #fff; }
+
+        /* Mobile Menu Transition */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Image Hover Scale Wrapper */
+        .img-wrapper { overflow: hidden; }
+        .img-wrapper img { transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .group:hover .img-wrapper img { transform: scale(1.1); }
+
+        /* Button Hover Effect */
+        .btn-royal {
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+            z-index: 1;
+        }
+        .btn-royal::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background-color: #c5a059; /* Gold */
+            transition: width 0.4s ease-in-out;
+            z-index: -1;
+        }
+        .btn-royal:hover::before { width: 100%; }
+        .btn-royal:hover { color: #fff; border-color: #c5a059; }
+
+        /* Marquee Animation */
+        .marquee-wrapper {
+             overflow: hidden;
+             width: 100%;
+        }
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-royal-green text-white flex flex-col justify-center items-center gap-8">
+        <button id="close-menu" class="absolute top-6 right-6 text-3xl p-2"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#home" class="text-3xl font-serif italic mobile-link">Home</a>
+        <a href="#about" class="text-3xl font-serif italic mobile-link">The Curator</a>
+        <a href="#collection" class="text-3xl font-serif italic mobile-link">Collections</a>
+        <a href="#contact" class="text-3xl font-serif italic mobile-link">Contact</a>
+        <a href="https://wa.me/919170416977" class="mt-8 bg-royal-gold text-black px-8 py-3 font-bold uppercase tracking-widest">WhatsApp Us</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 px-4 md:px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="bg-white/90 backdrop-blur-md shadow-lg rounded-full px-6 py-3 flex justify-between items-center max-w-7xl mx-auto border border-royal-green/10">
+            <!-- Logo -->
+            <a href="#" class="text-xl md:text-2xl font-serif font-bold tracking-tight text-royal-green">DevCreates.</a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide text-royal-green">
+                <a href="#home" class="hover:text-royal-gold transition-colors">Home</a>
+                <a href="#about" class="hover:text-royal-gold transition-colors">About</a>
+                <a href="#collection" class="hover:text-royal-gold transition-colors">Collections</a>
+                <a href="#contact" class="hover:text-royal-gold transition-colors">Visit</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <a href="tel:+919170416977" class="hidden md:block text-xs font-bold uppercase tracking-widest border border-royal-green px-4 py-2 rounded-full hover:bg-royal-green hover:text-white transition-colors">
+                    Book Call
+                </a>
+                <button id="open-menu" class="md:hidden text-2xl text-royal-green p-1"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="relative min-h-screen flex items-center pt-24 pb-12 px-4 md:px-0">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="order-2 md:order-1 px-4 md:pl-12">
+                <div class="overflow-hidden mb-4">
+                    <span class="inline-block text-royal-gold font-bold tracking-[0.2em] text-xs uppercase hero-anim">Noida's Finest Clothier</span>
+                </div>
+                <div class="overflow-hidden mb-6">
+                    <h1 class="text-5xl md:text-7xl font-serif font-bold leading-[1.1] hero-anim text-royal-green">
+                        Crafting <br>
+                        <span class="italic font-normal text-royal-gold">Legacy</span> & Style.
+                    </h1>
+                </div>
+                <p class="text-gray-600 mb-8 max-w-md hero-anim leading-relaxed">
+                    Experience the pinnacle of bespoke tailoring. From Italian wool suits to regal ethnic wear, DevCreates brings world-class fashion to your doorstep.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 hero-anim">
+                    <a href="#collection" class="btn-royal border border-royal-green text-royal-green px-8 py-3 text-sm font-bold uppercase tracking-widest text-center">
+                        View Collection
+                    </a>
+                    <a href="https://wa.me/919170416977" class="group flex items-center justify-center gap-2 text-royal-green font-bold text-sm px-6 py-3">
+                        <i class="fa-brands fa-whatsapp text-lg text-green-600"></i>
+                        <span class="border-b border-royal-green group-hover:border-royal-gold transition-colors">Chat on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image Content -->
+            <div class="order-1 md:order-2 h-[50vh] md:h-[80vh] relative rounded-t-full md:rounded-t-none md:rounded-l-full overflow-hidden shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=2080&auto=format&fit=crop" 
+                     class="absolute inset-0 w-full h-full object-cover hero-img scale-110" alt="DevCreates Bespoke">
+                
+                <!-- Floating Badge -->
+                <div class="absolute bottom-10 left-10 bg-white/90 backdrop-blur px-6 py-4 rounded-lg shadow-lg hidden md:block hero-anim">
+                    <p class="font-serif text-2xl text-royal-green">15+</p>
+                    <p class="text-xs uppercase tracking-widest">Years of Mastery</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SCROLLING MARQUEE -->
+    <!-- Wrapped in overflow-hidden to prevent mobile wobble -->
+    <div class="overflow-hidden w-full py-10">
+        <div class="bg-royal-green py-6 rotate-1 md:rotate-1 scale-105 border-y-4 border-royal-gold shadow-xl relative z-10">
+            <div class="marquee-container">
+                <div class="marquee-content text-royal-gold font-serif text-4xl md:text-6xl italic opacity-80">
+                    Bespoke Tailoring <span class="mx-8">•</span> 
+                    Luxury Fabrics <span class="mx-8">•</span> 
+                    Ethnic Wear <span class="mx-8">•</span> 
+                    Custom Fits <span class="mx-8">•</span>
+                    Bespoke Tailoring <span class="mx-8">•</span> 
+                    Luxury Fabrics <span class="mx-8">•</span> 
+                    Ethnic Wear <span class="mx-8">•</span> 
+                    Custom Fits <span class="mx-8">•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEET THE CURATOR (Overlap Layout) -->
+    <section id="about" class="py-20 container mx-auto px-6">
+        <div class="relative bg-white p-8 md:p-16 rounded-3xl shadow-2xl border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <!-- Image Grid -->
+                <div class="relative grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=1974&auto=format&fit=crop" 
+                         class="rounded-2xl w-full h-64 object-cover transform translate-y-8 shadow-lg scroll-reveal" alt="Fabric Detail">
+                    <!-- Updated Tailoring Image -->
+                    <img src="https://images.unsplash.com/photo-1555529733-0e670560f7e1?q=80&w=2070&auto=format&fit=crop" 
+                         class="rounded-2xl w-full h-64 object-cover transform -translate-y-8 shadow-lg scroll-reveal delay-100" alt="Tailoring">
+                    <!-- Decor -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-32 h-32 border-4 border-royal-gold rounded-full opacity-50"></div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="scroll-reveal">
+                    <h4 class="text-royal-gold uppercase tracking-widest font-bold text-sm mb-2">The Curator</h4>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-royal-green mb-6">About DevCreates</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                        "Fashion is instant, style is forever." 
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        DevCreates was founded with a singular vision: to bring Savile Row quality to Noida. Every stitch is placed with intention, every fabric selected for its breathability and drape.
+                    </p>
+                    
+                    <div class="flex flex-col gap-4 border-l-4 border-royal-gold pl-6">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-location-dot text-2xl text-royal-green"></i>
+                            <div>
+                                <h5 class="font-bold text-royal-green">Noida Based</h5>
+                                <p class="text-xs text-gray-500">Accessible Luxury in Your City</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-phone text-2xl text-royal-green"></i>
+                            <div>
+                                <h5 class="font-bold text-royal-green">Direct Consultation</h5>
+                                <p class="text-xs text-gray-500">+91 9170416977</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS GRID -->
+    <section id="collection" class="py-24 bg-royal-dark text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#c5a059 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-royal-gold tracking-[0.3em] uppercase text-xs font-bold">Our Masterpieces</span>
+                <h2 class="text-4xl md:text-6xl font-serif mt-4">The Collections</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="group cursor-pointer scroll-reveal">
+                    <div class="img-wrapper h-[500px] rounded-t-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=2080&auto=format&fit=crop" 
+                             class="w-full h-full object-cover" alt="Suits">
+                        <div class="absolute inset-0 bg-gradient-to-t from-royal-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                            <p class="text-royal-gold italic font-serif">Italian Fabrics</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-6 border border-white/10 rounded-b-2xl">
+                        <h3 class="text-2xl font-serif text-white">Bespoke Suits</h3>
+                        <p class="text-gray-400 text-sm mt-2">Perfect for Boardrooms & Galas</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Highlight) -->
+                <div class="group cursor-pointer scroll-reveal delay-100 md:-mt-12">
+                    <div class="img-wrapper h-[500px] rounded-t-full overflow-hidden relative border-4 border-royal-gold">
+                        <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?q=80&w=1925&auto=format&fit=crop" 
+                             class="w-full h-full object-cover" alt="Ethnic">
+                        <div class="absolute inset-0 bg-gradient-to-t from-royal-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                            <p class="text-royal-gold italic font-serif">Hand Embroidered</p>
+                        </div>
+                    </div>
+                    <div class="bg-royal-gold p-6 rounded-b-2xl text-royal-green">
+                        <h3 class="text-2xl font-serif font-bold">Wedding Sherwanis</h3>
+                        <p class="text-royal-green/80 text-sm mt-2">For Your Special Day</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group cursor-pointer scroll-reveal delay-200">
+                    <div class="img-wrapper h-[500px] rounded-t-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1887&auto=format&fit=crop" 
+                             class="w-full h-full object-cover" alt="Casuals">
+                        <div class="absolute inset-0 bg-gradient-to-t from-royal-green/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                            <p class="text-royal-gold italic font-serif">Egyptian Cotton</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-6 border border-white/10 rounded-b-2xl">
+                        <h3 class="text-2xl font-serif text-white">Luxury Formals</h3>
+                        <p class="text-gray-400 text-sm mt-2">Shirts, Trousers & Chinos</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <section id="contact" class="bg-royal-cream text-royal-green pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 mb-16">
+                
+                <!-- Contact Card -->
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-5xl md:text-7xl font-serif font-bold mb-8">Let's Connect.</h2>
+                    <p class="text-xl mb-8 font-light">Ready to elevate your wardrobe? Visit our studio in Noida or get in touch.</p>
+                    
+                    <div class="space-y-6">
+                        <a href="tel:+919170416977" class="flex items-center gap-4 text-xl hover:text-royal-gold transition-colors">
+                            <span class="w-12 h-12 rounded-full border border-royal-green flex items-center justify-center"><i class="fa-solid fa-phone"></i></span>
+                            +91 9170416977
+                        </a>
+                        <a href="mailto:devcreates@gmail.com" class="flex items-center gap-4 text-xl hover:text-royal-gold transition-colors">
+                            <span class="w-12 h-12 rounded-full border border-royal-green flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+                            devcreates@gmail.com
+                        </a>
+                        <div class="flex items-center gap-4 text-xl">
+                            <span class="w-12 h-12 rounded-full border border-royal-green flex items-center justify-center"><i class="fa-solid fa-map-pin"></i></span>
+                            <span>Sector 18, Noida, UP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="w-full md:w-1/2 h-[400px] bg-gray-200 rounded-3xl overflow-hidden shadow-inner border border-white">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224346.48129412967!2d77.06889969035102!3d28.52728034389636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5a43173357b%3A0x37ffce30c87cc03f!2sNoida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-royal-green/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm font-medium opacity-60">
+                <p>&copy; 2025 DevCreates Clothier. All Rights Reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-royal-gold"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="hover:text-royal-gold"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="https://wa.me/919170416977" class="hover:text-royal-gold"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            // CRITICAL FIX: Set smoothTouch to true so Lenis handles mobile scrolling.
+            // If false, Lenis ignores touch, but the CSS "overflow:hidden" still blocks native scroll.
+            smoothTouch: true, 
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.remove('py-4');
+                nav.classList.add('py-2');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        tl.from(".hero-anim", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 0.2
+        })
+        .from(".hero-img", {
+            scale: 1.3,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power2.out"
+        }, "-=1");
+
+        // Scroll Reveals for Sections
+        gsap.utils.toArray('.scroll-reveal').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+        });
+
+        // 3. Mobile Menu Logic
+        const menuBtn = document.getElementById('open-menu');
+        const closeBtn = document.getElementById('close-menu');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => menu.classList.add('open'));
+        closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+        links.forEach(link => link.addEventListener('click', () => menu.classList.remove('open')));
+
+    </script>
+</body>
+</html>
